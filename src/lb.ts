@@ -73,8 +73,10 @@ export async function manualMapListens(listens: TrackData[]) {
 
 			if (listen.track_metadata.additional_info.recording_mbid != null) {
 				const mbid = listen.track_metadata.additional_info.recording_mbid
-				console.log(`Filling linked ${mbid} for ${listen.track_metadata.track_name} by ${listen.track_metadata.artist_name}`)
-				
+				console.log(
+					`Filling linked ${mbid} for ${listen.track_metadata.track_name} by ${listen.track_metadata.artist_name}`,
+				)
+
 				const recording = await retry(async () => await mbSearchRecording(`rid:${mbid}`, false, duration), {
 					multiplier: 2,
 					maxTimeout: 60000,
