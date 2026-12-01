@@ -66,14 +66,16 @@ async function main(): Promise<void> {
 					)
 					break
 				case "tracks":
-					await topTracks(listenData, parseTimeframe(args._[2]), "America/Toronto").then((data) =>
-						data.reduce(
-							(acc, { recording, count }) =>
-								`${acc}\n${recording.title} by ${
-									buildArtistCredit(recording["artist-credit"])
-								} − ${count} plays`,
-							"",
-						)
+					console.dir(
+						await topTracks(listenData, parseTimeframe(args._[2]), "America/Toronto").then((data) =>
+							data.reduce(
+								(acc, { recording, count }) =>
+									`${acc}\n${recording.title} by ${
+										buildArtistCredit(recording["artist-credit"])
+									} − ${count} plays`,
+								"",
+							)
+						),
 					)
 
 					break
